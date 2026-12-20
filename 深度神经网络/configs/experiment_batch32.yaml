@@ -1,0 +1,33 @@
+# 基线配置 - MNIST 分类实验
+experiment_name: "baseline"
+seed: 42
+
+# 数据
+dataset: "MNIST"
+data_root: "./data/raw"
+batch_size: 32
+num_workers: 2
+
+# 模型
+model: "base_cnn"  # 可选: base_cnn, lenet, alexnet, resnet
+num_classes: 10
+
+# 训练
+epochs: 10
+learning_rate: 0.001
+optimizer: "adam"  # 可选: adam, sgd
+weight_decay: 0.0
+momentum: 0.9
+
+# 学习率调度
+scheduler: "none"  # 可选: none, step, plateau
+step_size: 3
+gamma: 0.1
+
+# 其他
+device: "auto"  # auto 会自动选择 cuda 或 cpu
+save_checkpoint: true
+checkpoint_dir: "./outputs/checkpoints"
+log_dir: "./outputs/logs"
+figure_dir: "./outputs/figures"
+result_dir: "./outputs/results"

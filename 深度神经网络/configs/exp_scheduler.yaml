@@ -1,0 +1,33 @@
+# 实验：学习率调度（StepLR）
+experiment_name: "scheduler_step"
+seed: 42
+
+# 数据
+dataset: "MNIST"
+data_root: "./data/raw"
+batch_size: 64
+num_workers: 2
+
+# 模型
+model: "base_cnn"      # 保持不变
+num_classes: 10
+
+# 训练
+epochs: 10
+learning_rate: 0.001
+optimizer: "adam"
+weight_decay: 0.0
+momentum: 0.9
+
+# 学习率调度（启用）
+scheduler: "step"      # 每 step_size 个 epoch 乘以 gamma
+step_size: 3           # 每 3 个 epoch 衰减
+gamma: 0.1             # 学习率变为 lr * 0.1
+
+# 其他
+device: "auto"
+save_checkpoint: true
+checkpoint_dir: "./outputs/checkpoints"
+log_dir: "./outputs/logs"
+figure_dir: "./outputs/figures"
+result_dir: "./outputs/results"

@@ -1,0 +1,27 @@
+# CIFAR-10 实验，使用 ResNet-18
+experiment_name: "cifar10_resnet"
+seed: 42
+
+dataset_type: "cifar10"      # 指定数据集
+data_root: "./data/raw"
+batch_size: 128              # 显存允许可稍大
+num_workers: 2
+augment: true
+
+model: "resnet"
+num_classes: 10
+
+epochs: 10
+learning_rate: 0.001
+optimizer: "adam"
+weight_decay: 0.0005
+momentum: 0.9
+
+scheduler: "none"
+
+device: "auto"
+save_checkpoint: true
+checkpoint_dir: "./outputs/checkpoints"
+log_dir: "./outputs/logs"
+figure_dir: "./outputs/figures"
+result_dir: "./outputs/results"

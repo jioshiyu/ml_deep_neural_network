@@ -1,0 +1,27 @@
+# CIFAR-10 实验，使用 SGD 优化器（验证 SGD 是否在复杂任务上同样优于 Adam）
+experiment_name: "cifar10_resnet_sgd"
+seed: 42
+
+dataset_type: "cifar10"
+data_root: "./data/raw"
+batch_size: 128
+num_workers: 2
+augment: true
+
+model: "resnet"
+num_classes: 10
+
+epochs: 15                 # 增加一点迭代次数让 SGD 充分收敛
+learning_rate: 0.01        # SGD 需要更大的学习率
+optimizer: "sgd"           # 关键改动
+weight_decay: 0.0005       # 加一点 L2 正则化防止过拟合
+momentum: 0.9
+
+scheduler: "none"
+
+device: "auto"
+save_checkpoint: true
+checkpoint_dir: "./outputs/checkpoints"
+log_dir: "./outputs/logs"
+figure_dir: "./outputs/figures"
+result_dir: "./outputs/results"

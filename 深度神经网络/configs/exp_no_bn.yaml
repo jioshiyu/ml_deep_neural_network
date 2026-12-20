@@ -1,0 +1,26 @@
+# 实验：移除 BatchNorm
+experiment_name: "no_bn"
+seed: 42
+
+dataset: "MNIST"
+data_root: "./data/raw"
+batch_size: 64
+num_workers: 2
+
+model: "base_cnn_no_bn"  # 关键：使用无 BN 的模型
+num_classes: 10
+
+epochs: 10
+learning_rate: 0.001
+optimizer: "adam"
+weight_decay: 0.0
+momentum: 0.9
+
+scheduler: "none"
+
+device: "auto"
+save_checkpoint: true
+checkpoint_dir: "./outputs/checkpoints"
+log_dir: "./outputs/logs"
+figure_dir: "./outputs/figures"
+result_dir: "./outputs/results"

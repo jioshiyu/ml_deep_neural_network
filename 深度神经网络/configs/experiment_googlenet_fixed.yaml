@@ -1,0 +1,29 @@
+# 修正版 GoogLeNet 实验
+experiment_name: "googlenet_fixed"
+seed: 42
+
+dataset: "MNIST"
+data_root: "./data/raw"
+batch_size: 64
+num_workers: 2
+
+model: "googlenet"
+num_classes: 10
+
+epochs: 10
+learning_rate: 0.0005    # 降低学习率
+optimizer: "adam"
+weight_decay: 0.0
+momentum: 0.9
+
+scheduler: "none"
+
+# 新增梯度裁剪参数（需要在 main.py 中实现）
+grad_clip: 1.0           # 最大梯度范数
+
+device: "auto"
+save_checkpoint: true
+checkpoint_dir: "./outputs/checkpoints"
+log_dir: "./outputs/logs"
+figure_dir: "./outputs/figures"
+result_dir: "./outputs/results"

@@ -1,0 +1,27 @@
+# 最佳配置：SGD + 数据增强，训练 20 epoch
+experiment_name: "sgd_aug_20epoch"
+seed: 42
+
+dataset: "MNIST"
+data_root: "./data/raw"
+batch_size: 64
+num_workers: 2
+augment: true          # 显式启用增强
+
+model: "base_cnn"
+num_classes: 10
+
+epochs: 20             # 从 10 改为 20
+learning_rate: 0.01
+optimizer: "sgd"
+weight_decay: 0.0
+momentum: 0.9
+
+scheduler: "none"
+
+device: "auto"
+save_checkpoint: true
+checkpoint_dir: "./outputs/checkpoints"
+log_dir: "./outputs/logs"
+figure_dir: "./outputs/figures"
+result_dir: "./outputs/results"
